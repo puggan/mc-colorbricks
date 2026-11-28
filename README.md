@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.5
+* First 1.20.1 release with the 1.2.4 changes below (the 1.20.1 logo path fix, the color_bricks tag, the Colored Blocks tab)
+
 ## 1.2.4
 * Bugfix logo not visible in modmenu
 * add tag #colrobricks:color_brick and add it to minable/pickaxe
