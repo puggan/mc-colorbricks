@@ -28,6 +28,6 @@
 * First real release.
 * Fixed bug with loot-tables that was in the beta release.
 
-
-
-
+## Download
+* CurseForge: https://www.curseforge.com/minecraft/mc-mods/colorbricks
+* Modrinth: https://modrinth.com/mod/colorbricks
