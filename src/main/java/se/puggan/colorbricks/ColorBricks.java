@@ -2,7 +2,7 @@ package se.puggan.colorbricks;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
+import net.minecraft.block.AbstractBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
@@ -36,10 +36,8 @@ public class ColorBricks implements ModInitializer {
             }
         }
 
-        FabricBlockSettings baseBlockSettings = FabricBlockSettings.copyOf(Blocks.BRICKS);
-
         for(DyeColor color : DyeColor.values()) {
-            FabricBlockSettings blockSettings = FabricBlockSettings.copyOf(baseBlockSettings);
+            AbstractBlock.Settings blockSettings = AbstractBlock.Settings.copy(Blocks.BRICKS);
             blockSettings.mapColor(color);
 
             for (String blockType : blockTypes) {
