@@ -2,7 +2,7 @@ package se.puggan.colorbricks;
 
 import java.util.function.Supplier;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.Material;
+import net.minecraftforge.event.CreativeModeTabEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -29,7 +30,7 @@ public class ColorBricks {
     public ColorBricks() {
         String[] blockTypes = {"bricks", "brick_slab", "brick_stairs", "brick_wall"};
 
-        Item.Properties itemProperties = new Item.Properties().tab(CreativeModeTab.TAB_BUILDING_BLOCKS);
+        Item.Properties itemProperties = new Item.Properties();
 
         for (DyeColor color : DyeColor.values()) {
             // Same strength as vanilla bricks; needs a pickaxe (via the minecraft:mineable/pickaxe tag)
@@ -53,5 +54,12 @@ public class ColorBricks {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
+        modEventBus.addListener(ColorBricks::addToCreativeTab);
+    }
+
+    private static void addToCreativeTab(CreativeModeTabEvent.BuildContents event) {
+        if (event.getTab() == CreativeModeTabs.COLORED_BLOCKS) {
+            ITEMS.getEntries().forEach(event::accept);
+        }
     }
 }
