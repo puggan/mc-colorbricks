@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.5
+* Quilt support: the required Fabric Loader version is lowered to 0.18.4, so it also loads on Quilt Loader
+
 ## 1.2.4
 * Bugfix logo not visible in modmenu
 * add tag #colrobricks:color_brick and add it to minable/pickaxe
