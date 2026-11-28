@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_bricks",
+    "ingredients": [
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "minecraft:black_dye",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs"
+    ],
+    "result": {
+        "count": 8,
+        "id": "colorbricks:black_brick_stairs"
+    }
+}

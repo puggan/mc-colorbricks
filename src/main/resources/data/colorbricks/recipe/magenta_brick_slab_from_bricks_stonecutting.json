@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "colorbricks:magenta_bricks",
+  "result": {
+    "id": "colorbricks:magenta_brick_slab",
+    "count": 2
+  }
+}

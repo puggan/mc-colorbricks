@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": "colorbricks:pink_bricks"
+  },
+  "result": {
+    "id": "colorbricks:pink_brick_stairs",
+    "count": 4
+  }
+}

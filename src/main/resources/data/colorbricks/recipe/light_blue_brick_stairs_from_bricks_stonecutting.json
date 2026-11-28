@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "colorbricks:light_blue_bricks",
+  "result": {
+    "id": "colorbricks:light_blue_brick_stairs",
+    "count": 1
+  }
+}

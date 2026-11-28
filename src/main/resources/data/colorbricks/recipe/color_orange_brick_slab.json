@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_brick_slab",
+    "ingredients": [
+        "minecraft:orange_dye",
+        "#colorbricks:brick_slabs"
+    ],
+    "result": {
+        "id": "colorbricks:orange_brick_slab"
+    }
+}

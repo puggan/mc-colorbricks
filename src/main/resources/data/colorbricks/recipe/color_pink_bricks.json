@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_bricks",
+    "ingredients": [
+        "minecraft:pink_dye",
+        "#colorbricks:brick_blocks"
+    ],
+    "result": {
+        "id": "colorbricks:pink_bricks"
+    }
+}

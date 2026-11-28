@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_brick_stairs",
+    "ingredients": [
+        "minecraft:cyan_dye",
+        "#colorbricks:brick_stairs"
+    ],
+    "result": {
+        "id": "colorbricks:cyan_brick_stairs"
+    }
+}

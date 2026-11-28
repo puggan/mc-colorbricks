@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "colorbricks:light_gray_bricks",
+  "result": {
+    "id": "colorbricks:light_gray_brick_wall",
+    "count": 1
+  }
+}

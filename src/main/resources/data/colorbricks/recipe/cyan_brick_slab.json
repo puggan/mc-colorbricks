@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": "colorbricks:cyan_bricks"
+  },
+  "result": {
+    "id": "colorbricks:cyan_brick_slab",
+    "count": 6
+  }
+}

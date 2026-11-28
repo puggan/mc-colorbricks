@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_brick_slab",
+    "ingredients": [
+        "minecraft:cyan_dye",
+        "#colorbricks:brick_slabs"
+    ],
+    "result": {
+        "id": "colorbricks:cyan_brick_slab"
+    }
+}

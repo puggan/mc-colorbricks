@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_bricks",
+    "ingredients": [
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "minecraft:lime_dye",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs"
+    ],
+    "result": {
+        "count": 8,
+        "id": "colorbricks:lime_brick_slab"
+    }
+}

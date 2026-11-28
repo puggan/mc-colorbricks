@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "colorbricks:blue_bricks",
+  "result": {
+    "id": "colorbricks:blue_brick_wall",
+    "count": 1
+  }
+}

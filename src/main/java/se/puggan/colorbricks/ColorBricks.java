@@ -2,20 +2,22 @@ package se.puggan.colorbricks;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
-import net.minecraft.block.AbstractBlock;
-import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.block.Blocks;
-import net.minecraft.block.SlabBlock;
-import net.minecraft.block.StairsBlock;
-import net.minecraft.block.WallBlock;
-import net.minecraft.item.BlockItem;
-import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.registry.Registries;
-import net.minecraft.util.DyeColor;
-import net.minecraft.util.Identifier;
-import net.minecraft.registry.Registry;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
+import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.WallBlock;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 
 public class ColorBricks implements ModInitializer {
     public static final String MOD_ID = "colorbricks";
@@ -27,22 +29,25 @@ public class ColorBricks implements ModInitializer {
         Block[] blocks = new Block[DyeColor.values().length * blockTypes.length];
         int blockIndex = 0;
 
-        Item.Settings itemSetting = new Item.Settings();
-        BlockState brickState = Blocks.BRICKS.getDefaultState();
+        BlockState brickState = Blocks.BRICKS.defaultBlockState();
 
-        class BrickStairs extends StairsBlock {
-            public BrickStairs(Settings settings) {
+        class BrickStairs extends StairBlock {
+            public BrickStairs(BlockBehaviour.Properties settings) {
                 super(brickState, settings);
             }
         }
 
-        for(DyeColor color : DyeColor.values()) {
-            AbstractBlock.Settings blockSettings = AbstractBlock.Settings.copy(Blocks.BRICKS);
-            blockSettings.mapColor(color);
-
+        for (DyeColor color : DyeColor.values()) {
             for (String blockType : blockTypes) {
                 String name = color.getName() + "_" + blockType;
-                Identifier id = new Identifier(MOD_ID, name);
+                Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+                ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+                ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
+
+                BlockBehaviour.Properties blockSettings = BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS)
+                        .mapColor(color)
+                        .setId(blockKey);
+
                 Block block = switch (blockType) {
                     case "brick_slab" -> new SlabBlock(blockSettings);
                     case "brick_stairs" -> new BrickStairs(blockSettings);
@@ -50,16 +55,16 @@ public class ColorBricks implements ModInitializer {
                     default -> new Block(blockSettings);
                 };
 
-                Registry.register(Registries.BLOCK, id, block);
-                Item item = new BlockItem(block, itemSetting);
-                Registry.register(Registries.ITEM, id, item);
+                Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
+                Item item = new BlockItem(block, new Item.Properties().setId(itemKey).useBlockDescriptionPrefix());
+                Registry.register(BuiltInRegistries.ITEM, itemKey, item);
 
                 blocks[blockIndex++] = block;
             }
         }
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.COLORED_BLOCKS).register(content -> {
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.COLORED_BLOCKS).register(content -> {
             for (Block block : blocks) {
-                content.add(block);
+                content.accept(block);
             }
         });
     }

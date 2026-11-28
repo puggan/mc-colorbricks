@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_brick_wall",
+    "ingredients": [
+        "minecraft:purple_dye",
+        "#colorbricks:brick_walls"
+    ],
+    "result": {
+        "id": "colorbricks:purple_brick_wall"
+    }
+}

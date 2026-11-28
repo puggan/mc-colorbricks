@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "group": "color_bricks",
+    "ingredients": [
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "minecraft:blue_dye",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls"
+    ],
+    "result": {
+        "count": 8,
+        "id": "colorbricks:blue_brick_wall"
+    }
+}
