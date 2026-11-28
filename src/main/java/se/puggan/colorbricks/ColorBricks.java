@@ -11,8 +11,8 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.Material;
-import net.minecraftforge.event.CreativeModeTabEvent;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -34,7 +34,9 @@ public class ColorBricks {
 
         for (DyeColor color : DyeColor.values()) {
             // Same strength as vanilla bricks; needs a pickaxe (via the minecraft:mineable/pickaxe tag)
-            BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.of(Material.STONE, color.getMaterialColor())
+            BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.of()
+                    .mapColor(color.getMapColor())
+                    .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
                     .strength(2.0F, 6.0F);
 
@@ -57,8 +59,8 @@ public class ColorBricks {
         modEventBus.addListener(ColorBricks::addToCreativeTab);
     }
 
-    private static void addToCreativeTab(CreativeModeTabEvent.BuildContents event) {
-        if (event.getTab() == CreativeModeTabs.COLORED_BLOCKS) {
+    private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
             ITEMS.getEntries().forEach(event::accept);
         }
     }
