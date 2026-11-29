@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -40,7 +40,7 @@ public class ColorBricks implements ModInitializer {
         for (DyeColor color : DyeColor.values()) {
             for (String blockType : blockTypes) {
                 String name = color.getName() + "_" + blockType;
-                Identifier id = Identifier.fromNamespaceAndPath(MOD_ID, name);
+                ResourceLocation id = ResourceLocation.fromNamespaceAndPath(MOD_ID, name);
                 ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
                 ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
 
