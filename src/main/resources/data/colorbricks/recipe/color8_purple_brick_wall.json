@@ -2,33 +2,15 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "item": "minecraft:purple_dye"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        }
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "minecraft:purple_dye",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls",
+        "#colorbricks:brick_walls"
     ],
     "result": {
         "count": 8,

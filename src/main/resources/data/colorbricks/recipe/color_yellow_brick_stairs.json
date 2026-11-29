@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_brick_stairs",
     "ingredients": [
-        {
-            "item": "minecraft:yellow_dye"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        }
+        "minecraft:yellow_dye",
+        "#colorbricks:brick_stairs"
     ],
     "result": {
         "id": "colorbricks:yellow_brick_stairs"

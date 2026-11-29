@@ -2,33 +2,15 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "item": "minecraft:white_dye"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        },
-        {
-            "tag": "colorbricks:brick_stairs"
-        }
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "minecraft:white_dye",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs",
+        "#colorbricks:brick_stairs"
     ],
     "result": {
         "count": 8,

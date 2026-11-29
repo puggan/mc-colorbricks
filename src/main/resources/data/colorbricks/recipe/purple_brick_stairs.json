@@ -6,9 +6,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "colorbricks:purple_bricks"
-    }
+    "#": "colorbricks:purple_bricks"
   },
   "result": {
     "id": "colorbricks:purple_brick_stairs",

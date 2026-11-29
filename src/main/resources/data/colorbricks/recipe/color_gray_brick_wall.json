@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_brick_wall",
     "ingredients": [
-        {
-            "item": "minecraft:gray_dye"
-        },
-        {
-            "tag": "colorbricks:brick_walls"
-        }
+        "minecraft:gray_dye",
+        "#colorbricks:brick_walls"
     ],
     "result": {
         "id": "colorbricks:gray_brick_wall"

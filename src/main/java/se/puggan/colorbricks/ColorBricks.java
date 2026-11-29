@@ -17,6 +17,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod("colorbricks")
@@ -29,11 +30,9 @@ public class ColorBricks {
     public ColorBricks(IEventBus modEventBus) {
         String[] blockTypes = {"bricks", "brick_slab", "brick_stairs", "brick_wall"};
 
-        Item.Properties itemProperties = new Item.Properties();
-
         for (DyeColor color : DyeColor.values()) {
             // Same strength as vanilla bricks; needs a pickaxe (via the minecraft:mineable/pickaxe tag)
-            BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.of()
+            Supplier<BlockBehaviour.Properties> blockProperties = () -> BlockBehaviour.Properties.of()
                     .mapColor(color.getMapColor())
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
@@ -41,14 +40,18 @@ public class ColorBricks {
 
             for (String blockType : blockTypes) {
                 String name = color.getName() + "_" + blockType;
-                Supplier<Block> blockSupplier = switch (blockType) {
-                    case "brick_slab" -> () -> new SlabBlock(blockProperties);
-                    case "brick_stairs" -> () -> new StairBlock(Blocks.BRICKS.defaultBlockState(), blockProperties);
-                    case "brick_wall" -> () -> new WallBlock(blockProperties);
-                    default -> () -> new Block(blockProperties);
-                };
-                DeferredHolder<Block, Block> roBlock = BLOCKS.register(name, blockSupplier);
-                ITEMS.register(name, () -> new BlockItem(roBlock.get(), itemProperties));
+                // Since 1.21.2 the block and item properties carry their registry keys
+                DeferredHolder<Block, Block> roBlock = BLOCKS.register(name, id -> {
+                    BlockBehaviour.Properties properties = blockProperties.get().setId(ResourceKey.create(Registries.BLOCK, id));
+                    return switch (blockType) {
+                        case "brick_slab" -> new SlabBlock(properties);
+                        case "brick_stairs" -> new StairBlock(Blocks.BRICKS.defaultBlockState(), properties);
+                        case "brick_wall" -> new WallBlock(properties);
+                        default -> new Block(properties);
+                    };
+                });
+                ITEMS.register(name, id -> new BlockItem(roBlock.get(),
+                        new Item.Properties().setId(ResourceKey.create(Registries.ITEM, id)).useBlockDescriptionPrefix()));
             }
         }
 

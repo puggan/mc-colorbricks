@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "colorbricks:white_bricks"
-  },
+  "ingredient": "colorbricks:white_bricks",
   "result": {
     "id": "colorbricks:white_brick_stairs",
     "count": 1
