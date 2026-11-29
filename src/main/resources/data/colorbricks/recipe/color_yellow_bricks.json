@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "item": "minecraft:yellow_dye"
-        },
-        {
-            "tag": "colorbricks:brick_blocks"
-        }
+        "minecraft:yellow_dye",
+        "#colorbricks:brick_blocks"
     ],
     "result": {
         "id": "colorbricks:yellow_bricks"

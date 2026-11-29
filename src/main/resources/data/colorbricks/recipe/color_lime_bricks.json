@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "item": "minecraft:lime_dye"
-        },
-        {
-            "tag": "colorbricks:brick_blocks"
-        }
+        "minecraft:lime_dye",
+        "#colorbricks:brick_blocks"
     ],
     "result": {
         "id": "colorbricks:lime_bricks"

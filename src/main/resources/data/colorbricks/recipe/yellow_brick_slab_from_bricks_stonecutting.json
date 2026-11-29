@@ -1,8 +1,6 @@
 {
   "type": "minecraft:stonecutting",
-  "ingredient": {
-    "item": "colorbricks:yellow_bricks"
-  },
+  "ingredient": "colorbricks:yellow_bricks",
   "result": {
     "id": "colorbricks:yellow_brick_slab",
     "count": 2

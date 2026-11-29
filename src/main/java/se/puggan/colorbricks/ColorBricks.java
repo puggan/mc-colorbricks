@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.RegistryObject;
@@ -30,11 +30,9 @@ public class ColorBricks {
     public ColorBricks(FMLJavaModLoadingContext context) {
         String[] blockTypes = {"bricks", "brick_slab", "brick_stairs", "brick_wall"};
 
-        Item.Properties itemProperties = new Item.Properties();
-
         for (DyeColor color : DyeColor.values()) {
             // Same strength as vanilla bricks; needs a pickaxe (via the minecraft:mineable/pickaxe tag)
-            BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.of()
+            Supplier<BlockBehaviour.Properties> blockProperties = () -> BlockBehaviour.Properties.of()
                     .mapColor(color.getMapColor())
                     .instrument(NoteBlockInstrument.BASEDRUM)
                     .requiresCorrectToolForDrops()
@@ -42,21 +40,25 @@ public class ColorBricks {
 
             for (String blockType : blockTypes) {
                 String name = color.getName() + "_" + blockType;
-                Supplier<Block> blockSupplier = switch (blockType) {
-                    case "brick_slab" -> () -> new SlabBlock(blockProperties);
-                    case "brick_stairs" -> () -> new StairBlock(Blocks.BRICKS.defaultBlockState(), blockProperties);
-                    case "brick_wall" -> () -> new WallBlock(blockProperties);
-                    default -> () -> new Block(blockProperties);
-                };
-                RegistryObject<Block> roBlock = BLOCKS.register(name, blockSupplier);
-                ITEMS.register(name, () -> new BlockItem(roBlock.get(), itemProperties));
+                // Since 1.21.2 the block and item properties carry their registry keys
+                RegistryObject<Block> roBlock = BLOCKS.register(name, () -> {
+                    BlockBehaviour.Properties properties = blockProperties.get().setId(BLOCKS.key(name));
+                    return switch (blockType) {
+                        case "brick_slab" -> new SlabBlock(properties);
+                        case "brick_stairs" -> new StairBlock(Blocks.BRICKS.defaultBlockState(), properties);
+                        case "brick_wall" -> new WallBlock(properties);
+                        default -> new Block(properties);
+                    };
+                });
+                ITEMS.register(name, () -> new BlockItem(roBlock.get(),
+                        new Item.Properties().setId(ITEMS.key(name)).useBlockDescriptionPrefix()));
             }
         }
 
-        IEventBus modEventBus = context.getModEventBus();
-        BLOCKS.register(modEventBus);
-        ITEMS.register(modEventBus);
-        modEventBus.addListener(ColorBricks::addToCreativeTab);
+        BusGroup modBusGroup = context.getModBusGroup();
+        BLOCKS.register(modBusGroup);
+        ITEMS.register(modBusGroup);
+        BuildCreativeModeTabContentsEvent.BUS.addListener(ColorBricks::addToCreativeTab);
     }
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {

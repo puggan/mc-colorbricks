@@ -5,9 +5,7 @@
     "###"
   ],
   "key": {
-    "#": {
-      "item": "colorbricks:lime_bricks"
-    }
+    "#": "colorbricks:lime_bricks"
   },
   "result": {
     "id": "colorbricks:lime_brick_wall",

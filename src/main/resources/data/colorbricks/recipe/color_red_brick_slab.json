@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_brick_slab",
     "ingredients": [
-        {
-            "item": "minecraft:red_dye"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        }
+        "minecraft:red_dye",
+        "#colorbricks:brick_slabs"
     ],
     "result": {
         "id": "colorbricks:red_brick_slab"

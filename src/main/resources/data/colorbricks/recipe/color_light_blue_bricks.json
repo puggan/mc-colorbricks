@@ -2,12 +2,8 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "item": "minecraft:light_blue_dye"
-        },
-        {
-            "tag": "colorbricks:brick_blocks"
-        }
+        "minecraft:light_blue_dye",
+        "#colorbricks:brick_blocks"
     ],
     "result": {
         "id": "colorbricks:light_blue_bricks"

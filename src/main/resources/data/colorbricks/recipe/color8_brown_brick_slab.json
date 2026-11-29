@@ -2,33 +2,15 @@
     "type": "minecraft:crafting_shapeless",
     "group": "color_bricks",
     "ingredients": [
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "item": "minecraft:brown_dye"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        },
-        {
-            "tag": "colorbricks:brick_slabs"
-        }
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "minecraft:brown_dye",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs",
+        "#colorbricks:brick_slabs"
     ],
     "result": {
         "count": 8,
