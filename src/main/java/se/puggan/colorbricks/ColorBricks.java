@@ -12,22 +12,21 @@ import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
-import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
-import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.RegistryObject;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 @Mod("colorbricks")
 public class ColorBricks {
     public static String MOD_ID = "colorbricks";
 
-    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, MOD_ID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Registries.ITEM, MOD_ID);
 
-    public ColorBricks() {
+    public ColorBricks(IEventBus modEventBus) {
         String[] blockTypes = {"bricks", "brick_slab", "brick_stairs", "brick_wall"};
 
         Item.Properties itemProperties = new Item.Properties();
@@ -48,12 +47,11 @@ public class ColorBricks {
                     case "brick_wall" -> () -> new WallBlock(blockProperties);
                     default -> () -> new Block(blockProperties);
                 };
-                RegistryObject<Block> roBlock = BLOCKS.register(name, blockSupplier);
+                DeferredHolder<Block, Block> roBlock = BLOCKS.register(name, blockSupplier);
                 ITEMS.register(name, () -> new BlockItem(roBlock.get(), itemProperties));
             }
         }
 
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         modEventBus.addListener(ColorBricks::addToCreativeTab);
@@ -61,7 +59,7 @@ public class ColorBricks {
 
     private static void addToCreativeTab(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.COLORED_BLOCKS) {
-            ITEMS.getEntries().forEach(event::accept);
+            ITEMS.getEntries().forEach(item -> event.accept(item.get()));
         }
     }
 }
