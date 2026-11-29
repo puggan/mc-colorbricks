@@ -27,7 +27,7 @@ public class ColorBricks {
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
 
-    public ColorBricks() {
+    public ColorBricks(FMLJavaModLoadingContext context) {
         String[] blockTypes = {"bricks", "brick_slab", "brick_stairs", "brick_wall"};
 
         Item.Properties itemProperties = new Item.Properties();
@@ -53,7 +53,7 @@ public class ColorBricks {
             }
         }
 
-        IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+        IEventBus modEventBus = context.getModEventBus();
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         modEventBus.addListener(ColorBricks::addToCreativeTab);
