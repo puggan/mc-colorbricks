@@ -32,6 +32,6 @@
     ],
     "result": {
         "count": 8,
-        "item": "colorbricks:cyan_brick_wall"
+        "id": "colorbricks:cyan_brick_wall"
     }
 }

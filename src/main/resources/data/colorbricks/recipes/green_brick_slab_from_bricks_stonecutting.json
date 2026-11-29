@@ -3,6 +3,8 @@
   "ingredient": {
     "item": "colorbricks:green_bricks"
   },
-  "result": "colorbricks:green_brick_slab",
-  "count": 2
+  "result": {
+    "id": "colorbricks:green_brick_slab",
+    "count": 2
+  }
 }

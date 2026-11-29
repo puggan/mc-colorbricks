@@ -44,7 +44,7 @@ public class ColorBricks {
                 String name = color.getName() + "_" + blockType;
                 Supplier<Block> blockSupplier = switch (blockType) {
                     case "brick_slab" -> () -> new SlabBlock(blockProperties);
-                    case "brick_stairs" -> () -> new StairBlock(() -> Blocks.BRICKS.defaultBlockState(), blockProperties);
+                    case "brick_stairs" -> () -> new StairBlock(Blocks.BRICKS.defaultBlockState(), blockProperties);
                     case "brick_wall" -> () -> new WallBlock(blockProperties);
                     default -> () -> new Block(blockProperties);
                 };
