@@ -42,7 +42,7 @@ public class ColorBricks implements ModInitializer {
 
             for (String blockType : blockTypes) {
                 String name = color.getName() + "_" + blockType;
-                Identifier id = new Identifier(MOD_ID, name);
+                Identifier id = Identifier.of(MOD_ID, name);
                 Block block = switch (blockType) {
                     case "brick_slab" -> new SlabBlock(blockSettings);
                     case "brick_stairs" -> new BrickStairs(blockSettings);
